@@ -15,10 +15,13 @@ app.use(express.static('public'))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
-// Multer config: up to 10 files, each ≤10MB
+// Multer config for Vercel's temporary writable filesystem
 const upload = multer({
-  dest: 'uploads/',
-  limits: { fileSize: 10 * 1024 * 1024, files: 10 }
+  dest: '/tmp/zsb-feedback-uploads/',
+  limits: {
+    fileSize: 10 * 1024 * 1024,
+    files: 10
+  }
 })
 
 const BRANCH_EMAILS = {
