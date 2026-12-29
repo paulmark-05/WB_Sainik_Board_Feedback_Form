@@ -11,7 +11,18 @@ const app  = express()
 const PORT = process.env.PORT || 3000
 
 app.use(cors())
-app.use(express.static('public'))
+
+// Serve frontend files using an absolute path
+const publicPath = path.join(__dirname, 'public');
+
+app.use(express.static(publicPath));
+
+// Explicit homepage route
+app.get('/', (req, res) => {
+  res.sendFile(path.join(publicPath, 'index.html'));
+});
+
+
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
